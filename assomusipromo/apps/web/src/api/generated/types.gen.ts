@@ -5,6 +5,16 @@ export type ClientOptions = {
 };
 
 /**
+ * ApprovalRequest
+ */
+export type ApprovalRequest = {
+    /**
+     * Dry Run
+     */
+    dry_run?: boolean;
+};
+
+/**
  * DependencyStatus
  */
 export type DependencyStatus = {
@@ -16,6 +26,106 @@ export type DependencyStatus = {
      * Reachable
      */
     reachable?: boolean | null;
+};
+
+/**
+ * DraftRead
+ */
+export type DraftRead = {
+    /**
+     * Approved At
+     */
+    approved_at?: string | null;
+    /**
+     * Content
+     */
+    content: string;
+    /**
+     * Content Sha256
+     */
+    content_sha256: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Facebook Post Id
+     */
+    facebook_post_id?: string | null;
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Image Url
+     */
+    image_url?: string | null;
+    /**
+     * Is External Event
+     */
+    is_external_event: boolean;
+    /**
+     * Published At
+     */
+    published_at?: string | null;
+    /**
+     * Source Urls
+     */
+    source_urls: Array<string>;
+    /**
+     * Status
+     */
+    status: string;
+    /**
+     * Theme
+     */
+    theme: string;
+    /**
+     * Updated At
+     */
+    updated_at: string;
+    /**
+     * Week Key
+     */
+    week_key: string;
+};
+
+/**
+ * DraftUpdate
+ */
+export type DraftUpdate = {
+    /**
+     * Content
+     */
+    content: string;
+    /**
+     * Image Url
+     */
+    image_url?: string | null;
+    /**
+     * Theme
+     */
+    theme: string;
+};
+
+/**
+ * GenerateRequest
+ */
+export type GenerateRequest = {
+    /**
+     * Replace Existing
+     */
+    replace_existing?: boolean;
+};
+
+/**
+ * HTTPValidationError
+ */
+export type HttpValidationError = {
+    /**
+     * Detail
+     */
+    detail?: Array<ValidationError>;
 };
 
 /**
@@ -37,6 +147,338 @@ export type HealthResponse = {
      */
     status: 'ok' | 'degraded';
 };
+
+/**
+ * NewsCreate
+ */
+export type NewsCreate = {
+    /**
+     * Body
+     */
+    body: string;
+    /**
+     * Event Date
+     */
+    event_date?: string | null;
+    /**
+     * Image Url
+     */
+    image_url?: string | null;
+    /**
+     * Source Url
+     */
+    source_url?: string | null;
+    /**
+     * Title
+     */
+    title: string;
+};
+
+/**
+ * NewsRead
+ */
+export type NewsRead = {
+    /**
+     * Body
+     */
+    body: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Event Date
+     */
+    event_date?: string | null;
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Image Url
+     */
+    image_url?: string | null;
+    /**
+     * Source Url
+     */
+    source_url?: string | null;
+    /**
+     * Title
+     */
+    title: string;
+};
+
+/**
+ * PrepareDraftOutput
+ */
+export type PrepareDraftOutput = {
+    /**
+     * Content
+     */
+    content: string;
+    /**
+     * Content Sha256
+     */
+    content_sha256: string;
+    /**
+     * Draft Id
+     */
+    draft_id: number;
+    /**
+     * Image Url
+     */
+    image_url?: string | null;
+    /**
+     * Is External Event
+     */
+    is_external_event: boolean;
+    /**
+     * Source Urls
+     */
+    source_urls: Array<string>;
+    /**
+     * Status
+     */
+    status: string;
+    /**
+     * Theme
+     */
+    theme: string;
+    /**
+     * Week Key
+     */
+    week_key: string;
+};
+
+/**
+ * PublishDraftOutput
+ */
+export type PublishDraftOutput = {
+    /**
+     * Content
+     */
+    content: string;
+    /**
+     * Draft Id
+     */
+    draft_id: number;
+    /**
+     * Dry Run
+     */
+    dry_run: boolean;
+    /**
+     * Facebook Post Id
+     */
+    facebook_post_id?: string | null;
+    /**
+     * Status
+     */
+    status: string;
+};
+
+/**
+ * ValidationError
+ */
+export type ValidationError = {
+    /**
+     * Context
+     */
+    ctx?: {
+        [key: string]: unknown;
+    };
+    /**
+     * Input
+     */
+    input?: unknown;
+    /**
+     * Location
+     */
+    loc: Array<string | number>;
+    /**
+     * Message
+     */
+    msg: string;
+    /**
+     * Error Type
+     */
+    type: string;
+};
+
+export type ListEditorialDraftsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/editorial/drafts';
+};
+
+export type ListEditorialDraftsResponses = {
+    /**
+     * Response List Editorial Drafts
+     *
+     * Successful Response
+     */
+    200: Array<DraftRead>;
+};
+
+export type ListEditorialDraftsResponse = ListEditorialDraftsResponses[keyof ListEditorialDraftsResponses];
+
+export type GenerateEditorialDraftData = {
+    body: GenerateRequest;
+    path?: never;
+    query?: never;
+    url: '/api/editorial/drafts/generate';
+};
+
+export type GenerateEditorialDraftErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GenerateEditorialDraftError = GenerateEditorialDraftErrors[keyof GenerateEditorialDraftErrors];
+
+export type GenerateEditorialDraftResponses = {
+    /**
+     * Successful Response
+     */
+    200: PrepareDraftOutput;
+};
+
+export type GenerateEditorialDraftResponse = GenerateEditorialDraftResponses[keyof GenerateEditorialDraftResponses];
+
+export type UpdateEditorialDraftData = {
+    body: DraftUpdate;
+    path: {
+        /**
+         * Draft Id
+         */
+        draft_id: number;
+    };
+    query?: never;
+    url: '/api/editorial/drafts/{draft_id}';
+};
+
+export type UpdateEditorialDraftErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type UpdateEditorialDraftError = UpdateEditorialDraftErrors[keyof UpdateEditorialDraftErrors];
+
+export type UpdateEditorialDraftResponses = {
+    /**
+     * Successful Response
+     */
+    200: DraftRead;
+};
+
+export type UpdateEditorialDraftResponse = UpdateEditorialDraftResponses[keyof UpdateEditorialDraftResponses];
+
+export type ApproveEditorialDraftData = {
+    body: ApprovalRequest;
+    path: {
+        /**
+         * Draft Id
+         */
+        draft_id: number;
+    };
+    query?: never;
+    url: '/api/editorial/drafts/{draft_id}/approve';
+};
+
+export type ApproveEditorialDraftErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ApproveEditorialDraftError = ApproveEditorialDraftErrors[keyof ApproveEditorialDraftErrors];
+
+export type ApproveEditorialDraftResponses = {
+    /**
+     * Successful Response
+     */
+    200: PublishDraftOutput;
+};
+
+export type ApproveEditorialDraftResponse = ApproveEditorialDraftResponses[keyof ApproveEditorialDraftResponses];
+
+export type RejectEditorialDraftData = {
+    body?: never;
+    path: {
+        /**
+         * Draft Id
+         */
+        draft_id: number;
+    };
+    query?: never;
+    url: '/api/editorial/drafts/{draft_id}/reject';
+};
+
+export type RejectEditorialDraftErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type RejectEditorialDraftError = RejectEditorialDraftErrors[keyof RejectEditorialDraftErrors];
+
+export type RejectEditorialDraftResponses = {
+    /**
+     * Successful Response
+     */
+    200: DraftRead;
+};
+
+export type RejectEditorialDraftResponse = RejectEditorialDraftResponses[keyof RejectEditorialDraftResponses];
+
+export type ListEditorialNewsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/editorial/news';
+};
+
+export type ListEditorialNewsResponses = {
+    /**
+     * Response List Editorial News
+     *
+     * Successful Response
+     */
+    200: Array<NewsRead>;
+};
+
+export type ListEditorialNewsResponse = ListEditorialNewsResponses[keyof ListEditorialNewsResponses];
+
+export type CreateEditorialNewsData = {
+    body: NewsCreate;
+    path?: never;
+    query?: never;
+    url: '/api/editorial/news';
+};
+
+export type CreateEditorialNewsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type CreateEditorialNewsError = CreateEditorialNewsErrors[keyof CreateEditorialNewsErrors];
+
+export type CreateEditorialNewsResponses = {
+    /**
+     * Successful Response
+     */
+    201: NewsRead;
+};
+
+export type CreateEditorialNewsResponse = CreateEditorialNewsResponses[keyof CreateEditorialNewsResponses];
 
 export type HealthData = {
     body?: never;

@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { HealthData, HealthResponses } from './types.gen';
+import type { ApproveEditorialDraftData, ApproveEditorialDraftErrors, ApproveEditorialDraftResponses, CreateEditorialNewsData, CreateEditorialNewsErrors, CreateEditorialNewsResponses, GenerateEditorialDraftData, GenerateEditorialDraftErrors, GenerateEditorialDraftResponses, HealthData, HealthResponses, ListEditorialDraftsData, ListEditorialDraftsResponses, ListEditorialNewsData, ListEditorialNewsResponses, RejectEditorialDraftData, RejectEditorialDraftErrors, RejectEditorialDraftResponses, UpdateEditorialDraftData, UpdateEditorialDraftErrors, UpdateEditorialDraftResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -17,6 +17,69 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
      */
     meta?: keyof ClientMeta extends never ? Record<string, unknown> : ClientMeta;
 };
+
+/**
+ * List Drafts
+ */
+export const listEditorialDrafts = <ThrowOnError extends boolean = false>(options?: Options<ListEditorialDraftsData, ThrowOnError>): RequestResult<ListEditorialDraftsResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListEditorialDraftsResponses, unknown, ThrowOnError>({ url: '/api/editorial/drafts', ...options });
+
+/**
+ * Generate Draft
+ */
+export const generateEditorialDraft = <ThrowOnError extends boolean = false>(options: Options<GenerateEditorialDraftData, ThrowOnError>): RequestResult<GenerateEditorialDraftResponses, GenerateEditorialDraftErrors, ThrowOnError> => (options.client ?? client).post<GenerateEditorialDraftResponses, GenerateEditorialDraftErrors, ThrowOnError>({
+    url: '/api/editorial/drafts/generate',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Update Draft
+ */
+export const updateEditorialDraft = <ThrowOnError extends boolean = false>(options: Options<UpdateEditorialDraftData, ThrowOnError>): RequestResult<UpdateEditorialDraftResponses, UpdateEditorialDraftErrors, ThrowOnError> => (options.client ?? client).patch<UpdateEditorialDraftResponses, UpdateEditorialDraftErrors, ThrowOnError>({
+    url: '/api/editorial/drafts/{draft_id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Approve Draft
+ */
+export const approveEditorialDraft = <ThrowOnError extends boolean = false>(options: Options<ApproveEditorialDraftData, ThrowOnError>): RequestResult<ApproveEditorialDraftResponses, ApproveEditorialDraftErrors, ThrowOnError> => (options.client ?? client).post<ApproveEditorialDraftResponses, ApproveEditorialDraftErrors, ThrowOnError>({
+    url: '/api/editorial/drafts/{draft_id}/approve',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Reject Draft
+ */
+export const rejectEditorialDraft = <ThrowOnError extends boolean = false>(options: Options<RejectEditorialDraftData, ThrowOnError>): RequestResult<RejectEditorialDraftResponses, RejectEditorialDraftErrors, ThrowOnError> => (options.client ?? client).post<RejectEditorialDraftResponses, RejectEditorialDraftErrors, ThrowOnError>({ url: '/api/editorial/drafts/{draft_id}/reject', ...options });
+
+/**
+ * List News
+ */
+export const listEditorialNews = <ThrowOnError extends boolean = false>(options?: Options<ListEditorialNewsData, ThrowOnError>): RequestResult<ListEditorialNewsResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListEditorialNewsResponses, unknown, ThrowOnError>({ url: '/api/editorial/news', ...options });
+
+/**
+ * Create News
+ */
+export const createEditorialNews = <ThrowOnError extends boolean = false>(options: Options<CreateEditorialNewsData, ThrowOnError>): RequestResult<CreateEditorialNewsResponses, CreateEditorialNewsErrors, ThrowOnError> => (options.client ?? client).post<CreateEditorialNewsResponses, CreateEditorialNewsErrors, ThrowOnError>({
+    url: '/api/editorial/news',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
 
 /**
  * Report dependency status; always answers 200

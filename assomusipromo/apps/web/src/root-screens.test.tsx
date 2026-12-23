@@ -11,9 +11,8 @@ import { cleanup, render, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 
 import { NotFound } from "./not-found";
-import { RootScreensContext } from "./root-screens";
+import { RootScreensContext, useRootScreens } from "./root-screens";
 import type { RootScreens, RootTexts } from "./root-screens";
-import { Route as IndexRoute } from "./routes/index";
 
 /**
  * A source that answers in French whatever it is asked, as a capability would contribute; `asked`
@@ -57,14 +56,21 @@ const french = (
   };
 };
 
-const home = (): RouteComponent => {
-  const Home = IndexRoute.options.component;
+const StarterProbe = () => {
+  const { screens, texts } = useRootScreens();
+  const Screen = screens.Starter;
 
-  if (Home === undefined) {
-    throw new Error("The index route has no component.");
+  if (Screen === undefined) {
+    return null;
   }
 
-  return Home;
+  return (
+    <Screen
+      texts={texts}
+      appName="TestApp"
+      paths={{ file: "apps/web/src/routes/index.tsx", directory: "apps/web/src/routes/" }}
+    />
+  );
 };
 
 const renderRoot = (
@@ -123,10 +129,9 @@ describe("the root screens", () => {
     await screen.findByRole("heading", { name: "404 · Page introuvable" });
 
     cleanup();
-    renderRoot(home(), source, { locale: "fr" });
-    // The app's name is the build's (`APP_NAME`, which an app's `.env` may set).
+    renderRoot(StarterProbe, source, { locale: "fr" });
     await screen.findByRole("heading", {
-      name: /^Pour commencer · .+ · apps\/web\/src\/routes\/index\.tsx$/u,
+      name: /^Pour commencer · TestApp · apps\/web\/src\/routes\/index\.tsx$/u,
     });
   });
 });
