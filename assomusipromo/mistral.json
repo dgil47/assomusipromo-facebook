@@ -4,7 +4,8 @@
   "name": "assomusipromo",
   "deployment": {
     "organizationId": "c55d19ff-dbb7-46b0-82e6-c750d544f958",
-    "workspaceId": "c136e62f-279b-43fe-bac3-8710fe62e65d"
+    "workspaceId": "c136e62f-279b-43fe-bac3-8710fe62e65d",
+    "appId": "01a2b864-5671-7443-9418-513115c37e44"
   },
   "modules": [
     {
@@ -50,6 +51,7 @@
         "dockerfile": "deploy/docker/Dockerfile.worker"
       },
       "platform": "workflows",
+      "database": "postgres",
       "dev": {
         "startCommand": "bash ../../tools/uv.sh run --all-packages python -m worker.entrypoints.dev"
       }
